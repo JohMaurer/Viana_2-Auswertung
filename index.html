@@ -2242,7 +2242,7 @@ function markRecommendedFits(d){
 }
 
 function rerender(){if(!state.raw)return;const d=getDisplay();markRecommendedFits(d);renderTrajectory(d);state.display=d;state.cursorLock=null;state.cursorPointer=null;const axis=d.axis,sub=axis==='x'?'ₓ':'ᵧ',u=d.unit;
- $('titlePosition').textContent=(d.normalized?'Auslenkung ':'Ort ')+axis+'(t)';$('titleVelocity').textContent='Geschwindigkeit v'+sub+'(t)';$('titleAcceleration').textContent='Beschleunigung a'+sub+'(t) · berechnet';
+ $('titlePosition').textContent=(d.normalized?'Auslenkung ':'Ort ')+axis+'(t)';$('titleVelocity').textContent='Geschwindigkeit v'+sub+'(t)';$('titleAcceleration').textContent='Beschleunigung a'+sub+'(t)';
  const modelVisible=state.analysisOpened;
  const curves={x:d.x,v:d.alignedPlots?.v.values??d.v,a:d.alignedPlots?.a.values??d.a},plotIds={x:'svgPosition',v:'svgVelocity',a:'svgAcceleration'},labels={x:'Auslenkung',v:'Geschwindigkeit',a:'Beschleunigung'},units={x:u,v:u+'/s',a:u+'/s²'},cols={x:colors.position,v:colors.velocity,a:colors.acceleration};
  if(d.alignedPlots){
